@@ -78,7 +78,7 @@ jobs:
             -trimpath \
             -ldflags="-s -w" \
             -o "$DIST_DIR/$OUTPUT_NAME" \
-            main.go
+            .
 
       # ================================
       # 打包发布文件
