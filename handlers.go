@@ -496,30 +496,6 @@ func extractMp3Handler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// 判断是否需要 Base64 JSON 响应模式
-	wantBase64 := strings.EqualFold(req.Format, "base64") || req.AsBase64 || strings.Contains(r.Header.Get("Accept"), "application/json")
-
-	if wantBase64 {
-		buffer, err := os.ReadFile(outputFile)
-		if err != nil {
-			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "读取生成 MP3 文件失败"})
-			return
-		}
-
-		log.Printf("🎉 MP3 提取完成，以 Base64 JSON 返回 (%d 字节)", len(buffer))
-		writeJSON(w, http.StatusOK, map[string]any{
-			"code": 200,
-			"msg":  "提取 MP3 成功",
-			"data": map[string]any{
-				"ext":      "mp3",
-				"filename": "output.mp3",
-				"size":     fi.Size(),
-				"base64":   "data:audio/mp3;base64," + base64.StdEncoding.EncodeToString(buffer),
-			},
-		})
-		return
-	}
-
 	// 默认返回 MP3 二进制文件流
 	audioFile, err := os.Open(outputFile)
 	if err != nil {
